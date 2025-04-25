@@ -38,6 +38,13 @@ pygac-fdr @ git+https://github.com/nilssonjacob/pygac-fdr@main
 Use the script here to generate the reference image (8 is a good month to start with):
 https://raw.githubusercontent.com/pytroll/georeferencer/129aba55f2df78707d7fdde65993856733a0b7f1/bin/create_reference_image_by_month.py
 
+## Filename for input data
+
+At the moment, the input l1b files are expected to have a format like:
+`{creation_site:3s}.{transfer_mode:4s}.{platform_id:2s}.D{start_time:%y%j.S%H%M}.E{end_time:%H%M}.B{orbit_number:05d}{end_orbit_last_digits:02d}.{station:2s}`
+eg: 
+`BRN.HRPT.ND.D95152.S1730.E1715.B2102323.UB`
+
 # Running on data
 
 ## Pygac FDR Run
@@ -119,3 +126,10 @@ netcdf:
             'zlib': True
             'complevel': 4
 ```
+
+# Known issues
+
+Issues we are aware of and working to resolve:
+
+- Data with missing scanlines will to get processed
+- Sometimes the georeferences doesn’t build. Download the georeferencer branch that you need, and run `uv add --editable /path/to/georeferencer`
