@@ -131,5 +131,6 @@ netcdf:
 
 Issues we are aware of and working to resolve:
 
-- Data with missing scanlines will to get processed
+- Works only with pod data
+- Data with missing scanlines will not get processed
 - Sometimes the georeferences doesn’t build. Download the georeferencer branch that you need, and run `uv add --editable /path/to/georeferencer`
