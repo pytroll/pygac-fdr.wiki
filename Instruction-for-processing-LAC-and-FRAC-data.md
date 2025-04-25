@@ -13,6 +13,9 @@ for more information, have a look at https://docs.astral.sh/uv/getting-started/i
 uv init lac_processing
 cd lac_processing
 ```
+## OpenMP
+
+For best performance, make sure openmp is installed on the host.
 
 ## Installing the dependencies
 
