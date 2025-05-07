@@ -41,6 +41,10 @@ pygac-fdr @ git+https://github.com/nilssonjacob/pygac-fdr@main
 Use the script here to generate the reference image (8 is a good month to start with):
 https://raw.githubusercontent.com/pytroll/georeferencer/129aba55f2df78707d7fdde65993856733a0b7f1/bin/create_reference_image_by_month.py
 
+## TLE data
+
+Make sure you have downloaded the tle data for the satellites you want to process. TLE data has been assembled here: https://github.com/pytroll/pygac/wiki/Gapfilled-TLE-files-for-(A)VHRR-satellites
+
 ## Filename for input data
 
 At the moment, the input l1b files are expected to have a format like:
