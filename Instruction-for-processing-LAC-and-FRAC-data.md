@@ -41,6 +41,43 @@ pygac-fdr @ git+https://github.com/nilssonjacob/pygac-fdr@main
 Use the script here to generate the reference image (8 is a good month to start with):
 https://raw.githubusercontent.com/pytroll/georeferencer/129aba55f2df78707d7fdde65993856733a0b7f1/bin/create_reference_image_by_month.py
 
+## Generate the digital elevation model
+Note: Change paths to what you see fit. In this example `~/Downloads/copernicus` and `~/Downloads/copernicus_resampled_250m` are used. It will also require about 65gb of disk space to download all the parts needed to create the image, this step will take a long time. The image itself will be around 9gb. In order to avoid the large download to disk, the data could be streamed directly to the second function. It will of course require modification of the code.
+
+To download all tiles:
+```
+aws s3 sync --no-sign-request s3://copernicus-dem-90m ~/Downloads/copernicus/   --exclude "*" --include "*.tif" --exclude "*/PREVIEW/*" --exclude "*/AUXFILES/*"
+``` 
+Warp all tiles:
+```
+#!/bin/bash
+
+INPUT_DIR=~/Downloads/copernicus
+OUTPUT_DIR=~/Downloads/copernicus_resampled_250m
+mkdir -p "$OUTPUT_DIR"
+
+find "$INPUT_DIR" -type f -name "*.tif" | while read -r input_file; do
+    rel_path="${input_file#$INPUT_DIR/}"
+    output_file="$OUTPUT_DIR/$rel_path"
+    mkdir -p "$(dirname "$output_file")"
+
+    echo "Resampling: $input_file → $output_file"
+
+    gdalwarp -tr 0.00225 0.00225 -r cubic -co COMPRESS=DEFLATE -co TILED=YES "$input_file" "$output_file"
+
+    if [ $? -eq 0 ]; then
+        echo "Success, deleting original: $input_file"
+        rm "$input_file"
+    else
+        echo "Failed to resample: $input_file"
+    fi
+done
+```
+To put the tiles together to create one image:
+```
+find ~/Downloads/copernicus_resampled_250m -name "*.tif" > file_list.txt && gdalbuildvrt -input_file_list file_list.txt merged_250m.vrt && gdalwarp merged_250m.vrt final_250m_merged.tif   -tr 0.00225 0.00225 -r average   -co COMPRESS=DEFLATE -co PREDICTOR=3 -co ZLEVEL=9   -co TILED=YES -co BIGTIFF=YES   -ot Float32 -dstnodata -999
+```
+
 ## TLE data
 
 Make sure you have downloaded the tle data for the satellites you want to process. TLE data has been assembled here: https://github.com/pytroll/pygac/wiki/Gapfilled-TLE-files-for-(A)VHRR-satellites
