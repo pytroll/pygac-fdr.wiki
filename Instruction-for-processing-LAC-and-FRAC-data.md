@@ -41,7 +41,7 @@ pygac-fdr @ git+https://github.com/nilssonjacob/pygac-fdr@main
 Use the script here to generate the reference image (8 is a good month to start with):
 https://raw.githubusercontent.com/pytroll/georeferencer/129aba55f2df78707d7fdde65993856733a0b7f1/bin/create_reference_image_by_month.py
 
-## Generate the digital elevation model
+## Generate the digital elevation model (if orthocorrection is to be performed)
 Note: Change paths to what you see fit. In this example `~/Downloads/copernicus` and `~/Downloads/copernicus_resampled_250m` are used. It will also require about 65gb of disk space to download all the parts needed to create the image, this step will take a long time. The image itself will be around 9gb. In order to avoid the large download to disk, the data could be streamed directly to the second function. It will of course require modification of the code.
 
 To download all tiles:
