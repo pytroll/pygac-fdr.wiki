@@ -112,7 +112,7 @@ controls:
         tle_thresh: 7
         compute_lonlats_from_tles: true
         adjust_clock_drift: false
-        dem: path/to/dem_file
+        dem: /path/to/dem_file
         compute_uncertainties: true
 
     pytroll_chunk_size: 1024
