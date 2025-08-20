@@ -30,7 +30,7 @@ pyresample
 satpy @ git+https://github.com/mraspaud/satpy@add_swathdef_resolution
 georeferencer
 pyorbital
-pygac @ git+https://github.com/nilssonjacob/pygac@main
+pygac @ git+https://github.com/NPL-EO/pygac@combined_uncertainties
 pygac-fdr @ git+https://github.com/nilssonjacob/pygac-fdr@main
 ```
 
