@@ -107,11 +107,14 @@ Example of pygac-fdr config:
 controls:
     debug: True
     reader_kwargs:
-        tle_dir: /home/a001673/usr/src/pygac/gapfilled_tles
+        tle_dir: /path/to/pygac/gapfilled_tles
         tle_name: TLE_%(satname)s.txt
         tle_thresh: 7
-        # calibration_file: /data/avhrr_gac/calibration.json
         compute_lonlats_from_tles: true
+        adjust_clock_drift: false
+        dem: path/to/dem_file
+        compute_uncertainties: true
+
     pytroll_chunk_size: 1024
 output:
     output_dir: /tmp/avhrr_lac/output/
