@@ -152,9 +152,9 @@ global_attrs:
     identifier_product_doi: 10.57780/esa-99a6aae
     identifier_product_doi_authority: https://doi.org
     contact: eohelp@esa.int
-    creator_name: Stefan Wunderle
-    creator_email: stefan.wunderle@unibe.ch
-    creator_url: https://www.geography.unibe.ch/remotesensing
+    creator_name: My Name
+    creator_email: my.name@example.com
+    creator_url: https://example.com/avhrr
     publisher_name: ESA - European Space Agency
     publisher_email: eohelp@esa.int
     publisher_url: https://www.esa.int
@@ -162,7 +162,7 @@ global_attrs:
     summary: Calibrated and geocoded AVHRR 1km data (reflectance, brightness temperature) with uncertainty on processing level 1C
     keywords: instruments, passive remote sensing, AVHRR
     keywords_vocabulary: NASA Global Change Master Directory Science Keywords, Version 21.0, https://gcmd.earthdata.nasa.gov/KeywordViewer/
-    comment: Developed in cooperation with SMHI and NPL
+    comment: Developed in cooperation with Partner 1 and Partner 2
 gac_header_attrs:
     title: Raw LAC Header
     references: >-
