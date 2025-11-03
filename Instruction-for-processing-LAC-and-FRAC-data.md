@@ -105,7 +105,7 @@ pygac-fdr-run --cfg pygac-fdr.yaml /path/to/level/1b/data/* --georef geo_referen
 Example of pygac-fdr config:
 ```yaml
 controls:
-    debug: True
+    debug: False
     reader_kwargs:
         tle_dir: /path/to/pygac/gapfilled_tles
         tle_name: TLE_%(satname)s.txt
@@ -117,25 +117,27 @@ controls:
 
     pytroll_chunk_size: 1024
 output:
-    output_dir: /tmp/avhrr_lac/output/
+    output_dir: /path/to/avhrr_lac/output/
     fname_fmt: AVHRR-LAC_FDR_{processing_level}_{platform}_{start_time}_{end_time}_{processing_mode}_{disposition_mode}_{creation_time}_{version_int:04d}.nc
 global_attrs:
-    id: DOI:10.5676/EUM/AVHRR_LAC_L1C_FDR/V0100
-    title: AVHRR LAC L1C FDR
-    product_version: 1.0.0
-    institution: ESA
-    creator_name: ESA
-    creator_url: https://www.esa.int/
-    creator_email: ops@esa.int
-    naming_authority: int.esa
-    comment: Developed in cooperation with ESA and the PyTroll community.
-    summary: >-
-        Fundamental Data Record (FDR) of measurements from the Advanced Very High Resolution Radiometer (AVHRR) at
-        full Local Area Coverage (LAC) resolution. AVHRR LAC measurements have been calibrated to Level 1C using the
-        PyGAC software with PATMOS-x calibration coefficients. This includes the conversion from counts to
-        reflectance or brightness temperature as well as inter-sensor calibration. The data are accompanied by
-        additional metadata (such as orbit overlap and equator crossing time) as well as basic quality indicators.
+    Conventions: CF-1.12, ACDD-1.3
+    product_type: AVH_L1C_1P
+    history: AVHRR on NOAA and Metop satellites, FDR4AVHRR reprocessing 2025
+    institution: University of Bern
+    title: AVHRR 1km Level 1C product
+    source: satellite observations
+    platform: NOAA POD, NOAA KLMNN', Metop
+    instrument: AVHRR
+    processing_level: 1C
+    processor: pygac-fdr
+    temporal: orbital
+    product_version: 1.00
+    reference_document: FDR4AVHRR product - ATBD (deliverable 3c)
     references: >-
+        ESA AVHRR L1B/L1C Local Area Coverage Imagery, https://earth.esa.int/eogateway/catalog/avhrr-level-1b-1c-local-area-coverage-imagery
+
+        NOAA POD & KLM user guides, https://github.com/pytroll/pygac/wiki/Reference-material
+
         Devasthale, A., M. Raspaud, C. Schlundt, T. Hanschmann, S. Finkensieper, A. Dybbroe, S. Hornquist,
         N. Hakansson, M. Stengel and K-G. Karlsson. "PyGAC: An open-source, community-driven Python interface to
         preprocess nearly 40-year AVHRR Global Area Coverage (GAC) data record",
@@ -143,23 +145,24 @@ global_attrs:
 
         Heidinger, A. K., W. C. Straka, C. C. Molling, J. T. Sullivan, and X. Q. Wu, Deriving an inter-sensor
         consistent calibration for the AVHRR solar reflectance data record, International Journal of Remote Sensing,
-        vol. 31, no. 24, pp. 6493-6517, 2010.
+        Vol. 31, No. 24, pp. 6493-6517, 2010.
 
-        Khlopenkov, K.V., A.P. Trishchenko, and Yi Luo. ‘Achieving Subpixel Georeferencing Accuracy in the Canadian AVHRR Processing System’. IEEE Transactions on Geoscience and Remote Sensing 48, no. 4 (April 2010): 2150–61. https://doi.org/10.1109/TGRS.2009.2034974.
-    keywords: >-
-        ATMOSPHERE > ATMOSPHERIC RADIATION > REFLECTANCE,
-        ATMOSPHERE > ATMOSPHERIC RADIATION > OUTGOING LONGWAVE RADIATION,
-        SPECTRAL/ENGINEERING > INFRARED WAVELENGTHS,
-        SPECTRAL/ENGINEERING > VISIBLE WAVELENGTHS
-    source: AVHRR LAC Level 1 Data
-    processing_level: 1C
-    processing_mode: R
-    disposition_mode: O
-    Conventions: CF-1.8 ACDD-1.3
-    keywords_vocabulary: GCMD Science Keywords, Version 9.1
-    standard_name_vocabulary: CF Standard Name Table v73
-    licence: ESA data policy
-    history:
+        Khlopenkov, K.V., A.P. Trishchenko, and Yi Luo. ‘Achieving Subpixel Georeferencing Accuracy in the Canadian AVHRR Processing System’. IEEE Transactions on Geoscience and Remote Sensing 48, No. 4 (April 2010): 2150–61. https://doi.org/10.1109/TGRS.2009.2034974.
+    project: ESA FDR4AVHRR
+    identifier_product_doi: 10.57780/esa-99a6aae
+    identifier_product_doi_authority: https://doi.org
+    contact: eohelp@esa.int
+    creator_name: Stefan Wunderle
+    creator_email: stefan.wunderle@unibe.ch
+    creator_url: https://www.geography.unibe.ch/remotesensing
+    publisher_name: ESA - European Space Agency
+    publisher_email: eohelp@esa.int
+    publisher_url: https://www.esa.int
+    licence: ESA data policy, https://earth.esa.int/eogateway/documents/20142/1564626/Terms-and-Conditions-for-the-use-of-ESA-Data.pdf
+    summary: Calibrated and geocoded AVHRR 1km data (reflectance, brightness temperature) with uncertainty on processing level 1C
+    keywords: instruments, passive remote sensing, AVHRR
+    keywords_vocabulary: NASA Global Change Master Directory Science Keywords, Version 21.0, https://gcmd.earthdata.nasa.gov/KeywordViewer/
+    comment: Developed in cooperation with SMHI and NPL
 gac_header_attrs:
     title: Raw LAC Header
     references: >-
@@ -170,6 +173,18 @@ netcdf:
         qual_flags:
             'dtype': 'int16'
             '_FillValue': -32767
+            'zlib': True
+            'complevel': 4
+        random_uncertainty:
+            'dtype': 'uint16'
+            'scale_factor': 0.0001
+            '_FillValue': 65535
+            'zlib': True
+            'complevel': 4
+        systematic_uncertainty:
+            'dtype': 'uint16'
+            'scale_factor': 0.0001
+            '_FillValue':  65535
             'zlib': True
             'complevel': 4
 ```
