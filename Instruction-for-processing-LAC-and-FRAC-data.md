@@ -123,7 +123,7 @@ global_attrs:
     Conventions: CF-1.12, ACDD-1.3
     product_type: AVH_L1C_1P
     history: AVHRR on NOAA and Metop satellites, FDR4AVHRR reprocessing 2025
-    institution: University of Bern
+    institution: Example company
     title: AVHRR 1km Level 1C product
     source: satellite observations
     platform: NOAA POD, NOAA KLMNN', Metop
