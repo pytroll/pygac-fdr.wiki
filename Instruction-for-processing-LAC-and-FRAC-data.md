@@ -30,7 +30,7 @@ pyresample
 satpy @ git+https://github.com/mraspaud/satpy@fdr4avhrr
 georeferencer
 pyorbital
-pygac @ git+https://github.com/NPL-EO/pygac@fdr4avhrr
+pygac @ git+https://github.com/mraspaud/pygac@fdr4avhrr
 pygac-fdr @ git+https://github.com/mraspaud/pygac-fdr@fdr4avhrr
 ```
 
