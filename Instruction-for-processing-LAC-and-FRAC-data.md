@@ -193,6 +193,20 @@ netcdf:
 
 # CCN2
 
+Follow the instructions for CCN1 to process LAC and FRAC data, with the following exceptions.
+
+# Software versions
+
+The latest versions are here:
+```
+pyresample
+satpy @ git+https://github.com/mraspaud/satpy@add_swathdef_resolution
+georeferencer @ git+https://github.com/mraspaud/georeferencer@shoreline-georeferencing
+pyorbital @ git+https://github.com/mraspaud/pyorbital@yaw-fixes
+pygac @ git+https://github.com/mraspaud/pygac@combined_uncertainties
+pygac-fdr @ git+https://github.com/mraspaud/pygac-fdr@fdr4avhrr-release
+```
+
 # Configuring a pygac run
 
 Three settings an operator is likely to need for a reprocessing campaign: the per-platform
